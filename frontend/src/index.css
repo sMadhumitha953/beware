@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Simple Mode scales the whole UI up (Tailwind sizes are rem-based). */
+html { font-size: 16px; }
+html[data-mode="simple"] { font-size: 18px; }
+@media (min-width: 640px) {
+  html[data-mode="simple"] { font-size: 20px; }
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@keyframes soundbar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.soundbar { animation: soundbar 0.9s ease-in-out infinite; transform-origin: bottom; }
+
+@media (prefers-reduced-motion: reduce) {
+  .soundbar, .animate-spin, .animate-pulse { animation: none !important; }
+}

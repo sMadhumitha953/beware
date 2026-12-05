@@ -1,0 +1,15 @@
+[project]
+name = "beware-api"
+version = "1.0.0"
+description = "Beware - AI scam and psychological manipulation detection API"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.6",
+    "httpx==0.28.1",
+    "pydantic==2.10.4",
+    "python-dotenv==1.0.1",
+]
+
+# Tell Vercel exactly which ASGI app to run (module path, so package-relative imports work).
+[tool.vercel]
+entrypoint = "app.main:app"
